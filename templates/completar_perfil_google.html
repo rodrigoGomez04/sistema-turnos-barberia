@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container my-5" style="max-width: 500px;">
+
+    <div class="text-center mb-4">
+        <h1>Completar perfil</h1>
+        <p>Ya casi terminamos. Necesitamos algunos datos adicionales.</p>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control" value="{{ datos.nombre }}" readonly>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Apellido</label>
+        <input type="text" class="form-control" value="{{ datos.apellido }}" readonly>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Correo electrónico</label>
+        <input type="email" class="form-control" value="{{ datos.email }}" readonly>
+    </div>
+
+    <form action="{{ url_for('auth.completar_perfil_google') }}" method="POST">
+
+        <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" class="form-control" id="dni" name="dni" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input type="text" class="form-control" id="telefono" name="telefono" required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary w-100">
+                Completar registro
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

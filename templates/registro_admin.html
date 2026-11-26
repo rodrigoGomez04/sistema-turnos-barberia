@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5" style="max-width: 500px;">
+    <div class="text-center mb-4">
+        <h2>Registro Admin</h2>
+        <p class="text">Registro para usuarios que no pudieron hacerlo correctamente</p>
+    </div>
+    <form action="{{ url_for('admin.registro_admin') }}" method="POST">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" value="{{ datos.get('nombre', '')}}"
+                placeholder="Cosme" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="apellido" class="form-label">Apellido</label>
+            <input type="text" class="form-control" id="apellido" name="apellido" value="{{ datos.get('apellido', '')}}"
+                placeholder="Fulanito" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" class="form-control" id="dni" name="dni" placeholder="11222333"
+                value="{{ datos.get('dni', '')}}" inputmode="numeric" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input type="tel" class="form-control" id="telefono" name="telefono" value="{{ datos.get('dni', '')}}"
+                placeholder="1122334455" inputmode="numeric" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="emailRegistro" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="emailRegistro" name="email" value="{{ datos.get('email', '')}}"
+                placeholder="cosmefulanito@cosme.com" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="passwordRegistro" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="passwordRegistro" name="password" placeholder="Contraseña"
+                minlength="8" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmarPassword" class="form-label">Confirmar contraseña</label>
+            <input type="password" class="form-control" id="confirmarPassword" name="confirmar_password"
+                placeholder="Contraseña" minlength="8" required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Registrar Usuario</button>
+        </div>
+
+    </form>
+</div>
+
+
+{% endblock %}

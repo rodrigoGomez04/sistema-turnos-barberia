@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar turno{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Reservar turno</h2>
+        <p class="text-muted">
+            Elegí tu barbero, fecha y horario para reservar tu próximo turno.
+        </p>
+    </div>
+
+    <form action="{{ url_for('reserva.confirmar_turno') }}" method="POST">
+
+        <!-- Paso 1: Selección de barbero -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-3">
+                    <span class="badge bg-primary me-2">1</span>
+                    Elegí tu barbero
+                </h5>
+
+                <div class="barberos-carousel">
+
+                    <input type="hidden" name="id_barbero" id="id_barbero" required>
+                    {% for barbero in barberos %}
+
+                    <div class="barbero-slide">
+
+                        <div class="card h-100 border">
+                            <div class="card-body text-center">
+
+                                <div class="mb-3">
+                                    <img src="https://placehold.co/120x120" class="rounded-circle" width="120"
+                                        height="120" alt="Barbero">
+                                </div>
+
+                                <h6 class="fw-bold">
+                                    {{ barbero.usuario.nombre }}
+                                    {{ barbero.usuario.apellido }}
+                                </h6>
+
+                                <p class="text-muted small mb-3">
+                                    Barbero
+                                </p>
+                                <button type="button" class="btn btn-outline-primary w-100 btn-barbero"
+                                    value="{{ barbero.id_barbero }}">
+                                    Seleccionar
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Paso 2 y 3 -->
+        <div class="row g-4 mb-4">
+
+            <!-- Paso 2: Selección de fecha -->
+            <div class="col-12 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-3 text-center">
+                            <span class="badge bg-primary me-2">2</span>
+                            Elegí la fecha
+                        </h5>
+
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8">
+
+                                <label for="fecha" class="form-label">
+                                    Fecha del turno
+                                </label>
+
+                                <input type="date" class="form-control" id="fecha" name="fecha"
+                                    data-url="{{ url_for('reserva.horarios_disponibles')}}" disabled required>
+
+                                <div class="form-text">
+                                    Atención de lunes a sábados.
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Paso 3: Selección de horario -->
+            <div class="col-12 col-md-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-3 text-center">
+                            <span class="badge bg-primary me-2">3</span>
+                            Elegí el horario
+                        </h5>
+
+                        <p class="text-muted">
+                            Seleccioná uno de los horarios disponibles.
+                        </p>
+
+                        <div class="mb-3">
+
+                            <label for="horario" class="form-label">
+                                Seleccioná un horario
+                            </label>
+
+                            <select class="form-select" id="horario" name="hora" required>
+
+                                <option value="" selected disabled>
+                                    Elegí un horario...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Paso 4: Confirmación -->
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4 text-center">
+
+                <h5 class="fw-bold mb-3">
+                    <span class="badge bg-primary me-2">4</span>
+                    Confirmá tu turno
+                </h5>
+
+                <p class="text-muted mb-4">
+                    Revisá los datos seleccionados antes de confirmar.
+                </p>
+
+                <button class="btn btn-primary px-5">
+                    Confirmar turno
+                </button>
+
+            </div>
+        </div>
+    </form>
+
+</div>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/reserva.js') }}"></script>
+{% endblock %}

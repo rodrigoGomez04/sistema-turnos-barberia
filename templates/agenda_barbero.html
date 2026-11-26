@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container my-5 agenda-barbero-section">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="mb-1">Mi agenda</h2>
+        <p class="text-secondary mb-0">
+            Consultá tus reservas y registrá la asistencia de tus clientes.
+        </p>
+    </div>
+
+    <!-- Próximas reservas -->
+    <div class="card bg-dark border-secondary shadow mb-5">
+
+        <div class="card-header bg-black text-light py-3">
+            <h5 class="mb-0">Próximas reservas</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Administrar reserva</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for reserva in reservas_actuales %}
+
+                        <tr>
+
+                            <td>
+                                {{ reserva.fecha.strftime('%d/%m/%Y') }}
+                            </td>
+
+                            <td>
+                                {{ reserva.hora.strftime('%H:%M') }}
+                            </td>
+
+                            <td>
+                                {{ reserva.cliente.nombre }}
+                                {{ reserva.cliente.apellido }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Pendiente
+                                </span>
+                            </td>
+
+                            <td>
+                                <form
+                                    action="{{ url_for('barbero.cambiar_estado_reserva', id_reserva=reserva.id_reserva) }}"
+                                    method="POST" class="d-flex flex-wrap gap-2">
+
+                                    <button type="submit" name="nuevo_estado" value="completada"
+                                        class="btn btn-sm btn-outline-success">
+                                        Completada
+                                    </button>
+
+                                    <button type="submit" name="nuevo_estado" value="ausente"
+                                        class="btn btn-sm btn-outline-danger">
+                                        Ausente
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-secondary">
+                                No tenés reservas pendientes.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Historial de reservas -->
+    <div class="card bg-dark border-secondary shadow">
+
+        <div class="card-header bg-black text-light py-3">
+            <h5 class="mb-0">Historial de reservas</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Administrar reserva</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for reserva in historial_reservas %}
+
+                        <tr>
+
+                            <td>
+                                {{ reserva.fecha.strftime('%d/%m/%Y') }}
+                            </td>
+
+                            <td>
+                                {{ reserva.hora.strftime('%H:%M') }}
+                            </td>
+
+                            <td>
+                                {{ reserva.cliente.nombre }}
+                                {{ reserva.cliente.apellido }}
+                            </td>
+
+                            <td>
+
+                                {% if reserva.estado == "completada" %}
+
+                                <span class="badge bg-success">
+                                    Completada
+                                </span>
+
+                                {% elif reserva.estado == "ausente" %}
+
+                                <span class="badge bg-danger">
+                                    Ausente
+                                </span>
+
+                                {% elif reserva.estado == "cancelada" %}
+
+                                <span class="badge bg-secondary">
+                                    Cancelada
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if reserva.estado != "cancelada" %}
+
+                                <form
+                                    action="{{ url_for('barbero.cambiar_estado_reserva', id_reserva=reserva.id_reserva) }}"
+                                    method="POST" class="d-flex flex-wrap gap-2">
+
+                                    <button type="submit" name="nuevo_estado" value="completada"
+                                        class="btn btn-sm btn-outline-success">
+                                        Completada
+                                    </button>
+
+                                    <button type="submit" name="nuevo_estado" value="ausente"
+                                        class="btn btn-sm btn-outline-danger">
+                                        Ausente
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                <span class="text-secondary">
+                                    Sin acciones
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-secondary">
+                                Todavía no tenés reservas en tu historial.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

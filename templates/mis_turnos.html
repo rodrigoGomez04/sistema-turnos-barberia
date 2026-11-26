@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container my-5 mis-turnos-section">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+        <h2 class="mb-1">Mis turnos</h2>
+        <p class="text-secondary mb-0">
+            Consultá tus próximas reservas y revisá tu historial de turnos.
+        </p>
+    </div>
+
+    <!-- Turnos actuales -->
+    <div class="card bg-dark border-secondary shadow mb-5">
+
+        <div class="card-header bg-black text-light py-3">
+            <h5 class="mb-0">Próximos turnos</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Barbero</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for turno in turnos_actuales %}
+
+                        <tr>
+
+                            <td>
+                                {{ turno.fecha.strftime('%d/%m/%Y') }}
+                            </td>
+
+                            <td>
+                                {{ turno.hora.strftime('%H:%M') }}
+                            </td>
+
+                            <td>
+                                {{ turno.barbero.usuario.nombre }}
+                                {{ turno.barbero.usuario.apellido }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    Pendiente
+                                </span>
+                            </td>
+                            <td>
+                                <form action="{{ url_for('cliente.cancelar_turno', id_reserva=turno.id_reserva) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Estás seguro de que querés cancelar este turno?');">
+                                    <button type="submit" name="cancelar_turno" value="cancelar"
+                                        class="btn btn-sm btn-outline-danger">
+                                        Cancelar turno
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-secondary">
+                                No tenés turnos pendientes.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Historial de turnos -->
+    <div class="card bg-dark border-secondary shadow">
+
+        <div class="card-header bg-black text-light py-3">
+            <h5 class="mb-0">Historial de turnos</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Barbero</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for turno in historial_turnos %}
+
+                        <tr>
+
+                            <td>
+                                {{ turno.fecha.strftime('%d/%m/%Y') }}
+                            </td>
+
+                            <td>
+                                {{ turno.hora.strftime('%H:%M') }}
+                            </td>
+
+                            <td>
+                                {{ turno.barbero.usuario.nombre }}
+                                {{ turno.barbero.usuario.apellido }}
+                            </td>
+
+                            <td>
+
+                                {% if turno.estado == "completada" %}
+
+                                <span class="badge bg-success">
+                                    Completada
+                                </span>
+
+                                {% elif turno.estado == "ausente" %}
+
+                                <span class="badge bg-danger">
+                                    Ausente
+                                </span>
+
+                                {% elif turno.estado == "cancelada" %}
+
+                                <span class="badge bg-secondary">
+                                    Cancelada
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-secondary">
+                                Todavía no tenés turnos en tu historial.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5" style="max-width: 500px;">
+    <div class="text-center mb-4">
+        <h2>Registro</h2>
+        <p class="text">Un nuevo cliente se une. ¡Completá el formulario y comenzá tu viaje
+            de estilos!</p>
+    </div>
+    <form action="{{ url_for('auth.registro') }}" method="POST">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" value="{{ datos.get('nombre', '')}}"
+                placeholder="Cosme" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="apellido" class="form-label">Apellido</label>
+            <input type="text" class="form-control" id="apellido" name="apellido" value="{{ datos.get('apellido', '')}}"
+                placeholder="Fulanito" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" class="form-control" id="dni" name="dni" value="{{ datos.get('dni', '')}}"
+                placeholder="11222333" inputmode="numeric" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="telefono" class="form-label">Teléfono</label>
+            <input type="tel" class="form-control" id="telefono" name="telefono" value="{{ datos.get('telefono', '')}}"
+                placeholder="1122334455" inputmode="numeric" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="emailRegistro" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="emailRegistro" name="email" value="{{ datos.get('email', '')}}"
+                placeholder="cosmefulanito@cosme.com" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="passwordRegistro" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="passwordRegistro" name="password" placeholder="Contraseña"
+                minlength="8" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="confirmarPassword" class="form-label">Confirmar contraseña</label>
+            <input type="password" class="form-control" id="confirmarPassword" name="confirmar_password"
+                placeholder="Contraseña" minlength="8" required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Registrarse</button>
+        </div>
+
+        <div class="text-center mt-3">
+            <small>¿Ya tenés cuenta? <a href="{{ url_for('auth.login') }}">Iniciá sesión</a></small>
+        </div>
+    </form>
+
+    <div class="mt-4">
+        <h6>Ventajas de registrarte</h6>
+        <ul>
+            <li>Registra tus reservas.</li>
+            <li>Elegi el barbero con quien queres renovar tu look.</li>
+            <li>Elegi tu día y horario.</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

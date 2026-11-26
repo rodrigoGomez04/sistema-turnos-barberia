@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5" style="max-width: 500px;">
+    <div class="text-center mb-4">
+        <h1>Bienvenido a Barberia El Degraduado</h1>
+        <p class="text">Por favor inicie sesión</p>
+    </div>
+
+
+    <form action="{{ url_for('auth.login') }}" method="POST">
+        <div class="mb-3">
+            <label for="emailLogin" class="form-label">Correo electrónico</label>
+            <input type="email" class="form-control" id="emailLogin" name="email" placeholder="cosmefulanito@cosme.com"
+                required>
+        </div>
+        <div class="mb-3">
+            <label for="passwordLogin" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="passwordLogin" name="password" placeholder="Contraseña"
+                required>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+        </div>
+        <hr class="my-4">
+
+        <hr class="my-4">
+
+        <div class="text-center">
+            <a href="{{ url_for('auth.login_google') }}"
+                class="btn w-100 d-flex align-items-center justify-content-center gap-2"
+                style="background-color: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: 4px; padding: 10px 16px; font-weight: 500;">
+
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20"
+                    height="20">
+
+                Continuar con Google
+            </a>
+        </div>
+
+        <div class="text-center mt-3">
+            <small>¿Aún no tenés una cuenta? <a href="{{ url_for('auth.registro') }}">Registrate</a></small>
+        </div>
+
+
+    </form>
+</div>
+
+{% endblock %}

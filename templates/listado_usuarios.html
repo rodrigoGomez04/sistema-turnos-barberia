@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container my-5 tabla-usuarios-section">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <h2 class="mb-1">Administración de usuarios</h2>
+            <p class="text-secondary mb-0">
+                Gestioná los usuarios, sus roles y el acceso a la agenda.
+            </p>
+        </div>
+
+        <a href="{{ url_for('admin.registro_admin') }}" class="btn btn-primary">
+            Registrar usuario
+        </a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="card bg-dark text-light border-secondary mb-4">
+        <div class="card-body">
+            <div class="row align-items-center g-3">
+
+                <div class="col-md-4">
+                    <label for="filtroRol" class="form-label">
+                        Filtrar por categoría
+                    </label>
+
+                    <select id="filtroRol" class="form-select">
+                        <option value="todos">Todos los usuarios</option>
+                        <option value="barbero">Barberos</option>
+                        <option value="cliente">Clientes</option>
+                        <option value="admin">Administradores</option>
+                    </select>
+                </div>
+
+                <div class="col-md-8">
+                    <label for="buscarUsuario" class="form-label">
+                        Buscar usuario
+                    </label>
+
+                    <input type="text" id="buscarUsuario" class="form-control"
+                        placeholder="Buscar por nombre, apellido o email...">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="card bg-dark border-secondary shadow">
+
+        <div class="card-header bg-black text-light py-3">
+            <h5 class="mb-0">Listado de usuarios</h5>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+
+                <table class="table table-dark table-hover align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre y apellido</th>
+                            <th>Email</th>
+                            <th>Roles</th>
+                            <th>Administrar usuario</th>
+                            <th>Estado de agenda</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+
+                        {% for usu in usuarios %}
+
+                        <tr data-roles="{% if usu.rol == 'admin' %}admin {% endif %}{% if usu.rol == 'cliente' %}cliente {% endif %}{% if usu.barbero is not none %}barbero{% endif %}"
+                            data-busqueda="{{ (usu.nombre ~ ' ' ~ usu.apellido ~ ' ' ~ usu.email)|lower }}">
+
+                            <th>{{ usu.id_usuario }}</th>
+
+                            <td>{{ usu.nombre }} {{ usu.apellido }}</td>
+
+                            <td>{{ usu.email }}</td>
+
+                            <!-- Roles -->
+                            <td>
+                                {% if usu.rol == "admin" %}
+                                <span class="badge bg-danger">Administrador</span>
+                                {% elif usu.rol == "cliente" %}
+                                <span class="badge bg-primary">Cliente</span>
+                                {% endif %}
+
+                                {% if usu.barbero is not none %}
+                                <span class="badge bg-info text-dark">Barbero</span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Administración de roles -->
+                            <td>
+
+                                {% if usu.rol == "cliente" %}
+
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="barbero">
+                                    <button type="submit" class="btn btn-sm btn-primary mb-1">
+                                        Hacer barbero
+                                    </button>
+                                </form>
+
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="admin">
+                                    <button type="submit" class="btn btn-sm btn-danger mb-1">
+                                        Hacer admin
+                                    </button>
+                                </form>
+
+                                {% elif usu.rol == "barbero" %}
+
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="cliente">
+                                    <button type="submit" class="btn btn-sm btn-primary mb-1">
+                                        Bajar a cliente
+                                    </button>
+                                </form>
+
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="admin">
+                                    <button type="submit" class="btn btn-sm btn-danger mb-1">
+                                        Hacer admin
+                                    </button>
+                                </form>
+
+                                {% elif usu.rol == "admin" %}
+
+                                {% if usu.barbero is none %}
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="barbero">
+                                    <button type="submit" class="btn btn-sm btn-warning mb-1">
+                                        Asignar barbero
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                <form action="{{ url_for('admin.promover_usuario', id_usuario=usu.id_usuario) }}"
+                                    method="POST" class="d-inline">
+                                    <input type="hidden" name="nuevo_rol" value="cliente">
+                                    <button type="submit" class="btn btn-sm btn-primary mb-1">
+                                        Bajar a cliente
+                                    </button>
+                                </form>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Estado de agenda -->
+                            <td>
+
+                                {% if usu.barbero is not none %}
+
+                                {% if usu.barbero.estado %}
+
+                                <span class="badge bg-success mb-2">Habilitada</span>
+
+                                <form
+                                    action="{{ url_for('admin.cambiar_estado_barbero', id_barbero=usu.barbero.id_barbero) }}"
+                                    method="POST" class="mb-3">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        Bloquear agenda
+                                    </button>
+                                </form>
+
+                                {% else %}
+
+                                <span class="badge bg-secondary mb-2">Bloqueada</span>
+
+                                <form
+                                    action="{{ url_for('admin.cambiar_estado_barbero', id_barbero=usu.barbero.id_barbero) }}"
+                                    method="POST" class="mb-3">
+                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                        Habilitar agenda
+                                    </button>
+                                </form>
+
+                                {% endif %}
+
+                                <hr class="border-secondary">
+
+                                <!-- Cancelar agenda por fecha -->
+                                <form
+                                    action="{{ url_for('admin.cancelar_agenda_barbero', id_barbero=usu.barbero.id_barbero) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('¿Estás seguro de cancelar todos los turnos pendientes de esta fecha?');">
+                                    <label class="form-label small">Cancelar turnos del día</label>
+
+                                    <input type="date" name="fecha" class="form-control form-control-sm mb-2" required>
+
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Cancelar agenda
+                                    </button>
+                                </form>
+
+                                {% else %}
+
+                                <span class="text-secondary">No corresponde</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-secondary">
+                                No hay usuarios registrados.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

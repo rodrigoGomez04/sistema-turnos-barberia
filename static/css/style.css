@@ -1,0 +1,91 @@
+.navbar {
+  background-color: black;
+  padding: 20px 0;
+}
+
+.navbar .navbar-brand {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+  padding: 12px 20px;
+  font-size: 18px;
+}
+
+.navbar .nav-link:hover {
+  background-color: #ffc107;
+  color: black !important;
+  border-radius: 4px;
+}
+
+/* Botón personalizado */
+.nav-link.btn-presupuesto {
+  background-color: #ffc107;
+  color: black !important;
+  border: 1px solid #ffc107;
+  border-radius: 4px;
+}
+
+.navbar .nav-link.btn-presupuesto:hover {
+  background-color: #000000;
+  color: #ffc107 !important;
+}
+
+/* Dropdown */
+.navbar-dark .dropdown-menu {
+  background-color: black;
+}
+
+.navbar-dark .dropdown-menu .dropdown-item {
+  color: #fff;
+}
+
+/* Dropdown hover más claro*/
+.navbar-dark .dropdown-menu .dropdown-item:hover {
+  background-color: #ffc107;
+  color: black;
+}
+
+.tabla-usuarios-section form {
+  margin-bottom: 8px;
+}
+
+.tabla-usuarios-section form:last-child {
+  margin-bottom: 0;
+}
+
+.tabla-usuarios-section button {
+  width: 130px;
+}
+
+/* from .btn.btn-primary:hover{
+  background-color: black;
+  color: #d0c833;
+  border-color: #d0c833;
+}
+from .btn.btn-secondary:hover{
+  background-color: red;
+  color: white;
+  border-color: white;
+} */
+.barberos-carousel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+}
+
+.barbero-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+/* Pantallas de 768px en adelante */
+@media (min-width: 768px) {
+  .barbero-slide {
+    flex: 0 0 calc((100% - 2rem) / 3);
+  }
+}
